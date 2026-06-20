@@ -284,10 +284,16 @@ export default function Process() {
           </div>
 
           <motion.a
-            href="#contact"
+            href="/contact"
             onClick={(e) => {
-              e.preventDefault();
-              document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" });
+              // On the homepage the contact section exists — smooth-scroll to it.
+              // On standalone pages (e.g. /process) it doesn't, so fall through
+              // to the href and navigate to the /contact page instead.
+              const target = document.querySelector("#contact");
+              if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: "smooth" });
+              }
             }}
             className="inline-flex items-center gap-2.5 px-8 py-4 bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-semibold rounded-full shadow-xl shadow-indigo-500/30 hover:shadow-indigo-500/50 transition-all duration-200 text-base"
             whileHover={{ scale: 1.04, y: -2 }}

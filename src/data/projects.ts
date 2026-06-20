@@ -151,7 +151,9 @@ export const projects: Project[] = [
 ];
 
 export const featuredProjects = projects.filter((p) => p.featured);
-export const projectBySlug = (slug: string): Project | undefined =>
-  projects.find((p) => p.slug === slug);
+export const projectBySlug = (slug: string): Project | undefined => {
+  const normalized = slug.toLowerCase();
+  return projects.find((p) => p.slug.toLowerCase() === normalized);
+};
 export const projectsByCategory = (cat: string): Project[] =>
   cat === "all" ? projects : projects.filter((p) => p.category === cat);
