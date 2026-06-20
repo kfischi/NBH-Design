@@ -25,7 +25,7 @@ const footerLinks = [
   },
 ];
 
-const WHATSAPP_NUMBER = "972500000000";
+const WHATSAPP_NUMBER = "972508373431";
 
 export default function Footer() {
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });

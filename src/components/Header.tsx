@@ -6,7 +6,7 @@ import { Menu, X, Zap } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const WHATSAPP_NUMBER = "972500000000";
+const WHATSAPP_NUMBER = "972508373431";
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
